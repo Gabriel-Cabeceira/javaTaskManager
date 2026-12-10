@@ -66,6 +66,7 @@ public class TaskController {
     }
 
     @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     String deleteTask(@PathVariable UUID id) {
         deleteTaskUseCase.execute(new TaskId(id));
         return "Task deleted successfully";
