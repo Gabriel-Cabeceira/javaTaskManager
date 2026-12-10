@@ -24,4 +24,14 @@ public class Task {
         this.description = description;
         this.status = TaskStatus.PENDING;
     }
+
+    public void update(
+            Optional<String> title,
+            Optional<String> description,
+            Optional<TaskStatus> taskStatus
+    ) {
+        title.ifPresent(this::setTitle);
+        description.ifPresent(d -> this.setDescription(Optional.of(d)));
+        taskStatus.ifPresent(this::setStatus);
+    }
 }

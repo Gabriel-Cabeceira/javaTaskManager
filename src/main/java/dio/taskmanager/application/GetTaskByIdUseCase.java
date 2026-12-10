@@ -20,6 +20,8 @@ public class GetTaskByIdUseCase {
     }
 
     public TaskOutput execute(TaskId taskId) {
-        return repository.findById(taskId).map(TaskOutput::from).orElseThrow(() -> new TaskNotFoundException(taskId));
+        return repository.findById(taskId).map(
+                TaskOutput::from).orElseThrow(() -> new TaskNotFoundException(taskId)
+        );
     }
 }
